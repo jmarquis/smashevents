@@ -46,7 +46,7 @@ class ApplicationController < BaseController
 
     if params[:last_tournament_id].present?
       last_tournament = Tournament.find(params[:last_tournament_id])
-      @tournaments = @tournaments.where('(tournaments.start_at, tournaments.end_at, tournaments.name) < (?, ?, ?)', last_tournament.start_at, last_tournament.end_at, last_tournament.name)
+      @tournaments = @tournaments.where('(tournaments.end_at, tournaments.start_at, tournaments.name) < (?, ?, ?)', last_tournament.end_at, last_tournament.start_at, last_tournament.name)
 
       StatsD.increment('view.past_scroll')
 
