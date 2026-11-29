@@ -88,7 +88,7 @@ module Parrygg
         result[:matches]
       end
 
-      def completed_sets(provider_event_id:, batch_size:, page:)
+      def completed_sets(provider_event_id:, batch_size:, page:, updated_after: nil)
         # Simulate a blank page after the first page to stop the loop, because
         # as of October 2026 parrygg doesn't currently paginate entrants.
         return nil if page > 1

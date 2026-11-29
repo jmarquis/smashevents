@@ -181,14 +181,16 @@ module Parrygg
           event.entrants.find_by(provider_entrant_id: data[:seeds].second.dig(:eventEntrant, :entrant, :id))
         end
 
-        set.entrant1_score = data.dig(:match, :slots)&.first&.score
-        set.entrant2_score = data.dig(:match, :slots)&.second&.score
+        set.entrant1_score = data.dig(:match, :slots)&.first&.dig(:score)
+        set.entrant2_score = data.dig(:match, :slots)&.second&.dig(:score)
 
         # TODO: set.winner_entrant = ???
 
-        set.stream = if data.dig(:match, :stream_queue_entry).present?
-          event.tournament.streams.find_by(provider_stream_id: data.dig(:match, :stream_queue_entry, :stream_id))
+        set.stream = if data.dig(:match, :streamQueueEntry).present?
+          event.tournament.streams.find_by(provider_stream_id: data.dig(:match, :streamQueueEntry, :streamId))
         end
+
+        set
       end
 
     end
