@@ -18,8 +18,8 @@ module Twitter
         event_blurbs = events.sort_by(&:player_count).reverse.map do |event|
           if event.player_count.present? && event.player_count > 0
             blurb = "#{event.display_name.upcase}: #{event.player_count} players"
-
-            blurb + " featuring #{event.entrants_sentence(twitter: true, show_count: false)}\n" if event.featured_entrants.present?
+            blurb += " featuring #{event.entrants_sentence(twitter: true, show_count: false)}\n" if event.featured_entrants.present?
+            blurb
           else
             "#{event.display_name.upcase}: (player count TBD)"
           end
