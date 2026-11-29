@@ -171,7 +171,7 @@ module Twitter
         Rails.logger.info "TWEETING: #{text}"
 
         media_ids = images.map do |image|
-          image.present? ? upload_image(image)['media_id_string'] : nil
+          image.present? ? upload_image(image)&.dig('id') : nil
         end.compact
 
         mentions = nil
