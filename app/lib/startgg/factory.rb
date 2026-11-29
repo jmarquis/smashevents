@@ -97,7 +97,7 @@ module Startgg
         rankings_regex = event.game.rankings_regex
         e.rank = data.participants[0]&.player&.send(rankings_key)&.filter { |ranking| ranking.title&.match(rankings_regex) }&.first&.rank
 
-        e.player = player(data.participants[0]&.player, tag: data.name)
+        e.player = player(data.participants[0]&.player, tag: data.name, existing: e.player)
 
         if data.participants.count > 1
           player2_rank = data.participants[1]&.player&.send(rankings_key)&.filter { |ranking| ranking.title&.match(rankings_regex) }&.first&.rank
@@ -106,15 +106,22 @@ module Startgg
           e.player2 = if data.participants[1]&.player&.id == data.participants[0]&.player&.id
             e.player
           else
-            player(data.participants[1]&.player)
+            player(data.participants[1]&.player, existing: e.player2)
           end
         end
 
         e
       end
 
-      def player(data, tag: nil)
-        return Player.new(provider: Provider::PROVIDER_NAME, tag:) if data.blank?
+      def player(data, tag: nil, existing: nil)
+        if data.blank?
+          # Important to check this for the case that an entrant with a
+          # registered player changed to an unregistered player.
+          p = existing if existing&.provider_player_id.blank?
+          p ||= Player.new(provider: Provider::PROVIDER_NAME)
+          p.tag = tag
+          return p
+        end
 
         p = Player.find_by(provider: Provider::PROVIDER_NAME, provider_player_id: data.id) || Player.new
 

@@ -110,21 +110,28 @@ module Parrygg
 
         users = data.dig(:entrant, :users)
 
-        e.player = player(users&.first, tag: data[:name])
+        e.player = player(users&.first, tag: data[:name], existing: e.player)
 
         if users.present? && users.count > 1
           e.player2 = if users.second[:id] == users.first[:id]
             e.player
           else
-            player(users.second)
+            player(users.second, existing: e.player2)
           end
         end
 
         e
       end
 
-      def player(data, tag: nil)
-        return Player.new(provider: Provider::PROVIDER_NAME, tag:) if data.blank?
+      def player(data, tag: nil, existing: nil)
+        if data.blank?
+          # Important to check this for the case that an entrant with a
+          # registered player changed to an unregistered player.
+          p = existing if existing&.provider_player_id.blank?
+          p ||= Player.new(provider: Provider::PROVIDER_NAME)
+          p.tag = tag
+          return p
+        end
 
         p = Player.find_by(provider: Provider::PROVIDER_NAME, provider_player_id: data[:id]) || Player.new
 
