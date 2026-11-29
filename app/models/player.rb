@@ -58,6 +58,7 @@ class Player < ApplicationRecord
   }
 
   has_many :entrants
+  has_many :partner_entrants, class_name: 'Entrant', foreign_key: :player2_id
   has_many :events, through: :entrants
   has_many :player_subscriptions
 

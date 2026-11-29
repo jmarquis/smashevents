@@ -13,7 +13,7 @@ namespace :cleanup do
   end
 
   task delete_orphaned_players: [:environment] do
-    Player.where.missing(:entrants).find_each do |player|
+    Player.where.missing(:entrants, :partner_entrants, :player_subscriptions).find_each do |player|
       Rails.logger.info "Deleting orphaned player #{player.tag}"
       player.destroy!
     end
