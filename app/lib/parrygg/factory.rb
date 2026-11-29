@@ -10,7 +10,7 @@ module Parrygg
 
     class << self
 
-      def tournament(data)
+      def tournament(data, override: nil)
         t = Tournament.find_by(provider: Provider::PROVIDER_NAME, provider_tournament_id: data[:id]) || Tournament.new
 
         t.provider = Provider::PROVIDER_NAME
@@ -52,7 +52,7 @@ module Parrygg
           game = Game.find_by(parrygg_id: parrygg_event[:game][:id])
           next unless game.present?
 
-          unless t.override&.include
+          unless (override || t.override)&.include
             next unless parrygg_event[:entrantCount].present?
             next unless parrygg_event[:entrantCount] >= game.ingestion_threshold
           end

@@ -10,7 +10,7 @@ class Factory
       end
     end
 
-    def tournament(data)
+    def tournament(data, override: nil)
       raise NotImplementedError
     end
 

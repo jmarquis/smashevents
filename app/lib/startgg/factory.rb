@@ -2,7 +2,7 @@ module Startgg
   class Factory < ::Factory
     class << self
 
-      def tournament(data)
+      def tournament(data, override: nil)
         t = Tournament.find_by(provider: Provider::PROVIDER_NAME, provider_tournament_id: data.id) || Tournament.new
 
         t.provider = Provider::PROVIDER_NAME
@@ -47,7 +47,7 @@ module Startgg
           game = Game.find_by(startgg_id: startgg_event.videogame.id.to_i)
           next unless game.present?
 
-          unless t.override&.include
+          unless (override || t.override)&.include
             next unless startgg_event.num_entrants.present?
             next unless startgg_event.num_entrants >= game.ingestion_threshold
           end

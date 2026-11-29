@@ -170,7 +170,7 @@ class Ingestor
         Rails.logger.info "Fetching tournament #{override.slug}..."
         data = provider.tournament(slug: override.slug)
 
-        tournament, events = factory.tournament(data)
+        tournament, events = factory.tournament(data, override:)
 
         if tournament.persisted?
           if tournament.changed? || events.any?(&:changed?)
