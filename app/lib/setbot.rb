@@ -94,7 +94,7 @@ class Setbot < ::Gateway
                 description = player.name || (player.twitter_username.present? ? "@#{player.twitter_username}" : nil)
                 description = description.present? ? "#{description} | " : ''
                 description += Provider.provider(player.provider)::FORMATTED_NAME
-                ss.option(label: player.tag, value: player.id, description:, emoji: { name: '👤' })
+                ss.option(label: player.formatted_tag, value: player.id, description:, emoji: { name: '👤' })
               end
             end
           end
@@ -144,7 +144,7 @@ class Setbot < ::Gateway
         discord_channel_id: event.channel_id
       ).present?
         return event.interaction.edit_response(
-          content: "Subscription for #{player.tag} already exists in this channel."
+          content: "Subscription for #{player.formatted_tag} already exists in this channel."
         )
       end
 

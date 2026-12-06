@@ -57,6 +57,10 @@ class Player < ApplicationRecord
     'zain' => 'ZainNaghmi'
   }
 
+  ROMANIZED_TAG_FALLBACKS = {
+    'シオン' => 'Shion'
+  }
+
   has_many :entrants
   has_many :partner_entrants, class_name: 'Entrant', foreign_key: :player2_id
   has_many :events, through: :entrants
@@ -66,13 +70,6 @@ class Player < ApplicationRecord
     quoted_query = ActiveRecord::Base.connection.quote_string(query)
     where('tag % :query', query:).order(Arel.sql("similarity(tag, '#{quoted_query}') desc"))
   }
-
-  def serialize
-    {
-      tag:,
-      twitter_username:
-    }.to_json
-  end
 
   def twitter_url
     "https://twitter.com/#{twitter_username}" if twitter_username.present?
@@ -85,7 +82,16 @@ class Player < ApplicationRecord
   def twitter_tag
     # Twitter treats words that start with $ as cashtags, so let's replace them
     # with S to avoid this.
-    tag&.start_with?('$') ? "S#{tag[1..]}" : tag
+    t = formatted_tag
+    t&.start_with?('$') ? "S#{t[1..]}" : t
+  end
+
+  def formatted_tag
+    return tag if tag.blank?
+    return tag if tag.match?(/\p{Latin}/)
+
+    romanized_tag = ROMANIZED_TAG_FALLBACKS.fetch(tag)
+    romanized_tag.present? ? "#{romanized_tag} (#{tag})" : tag
   end
 
 end

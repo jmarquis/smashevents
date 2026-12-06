@@ -31,16 +31,20 @@ class Entrant < ApplicationRecord
   def tag(twitter: false)
     player1_tag = if twitter && player.twitter_username.present?
       "#{player.twitter_tag} (@#{player.twitter_username})"
-    else
+    elsif twitter
       player.twitter_tag
+    else
+      player.formatted_tag
     end
 
     return player1_tag unless player2.present?
 
     player2_tag = if twitter && player2.twitter_username.present?
       "#{player2.twitter_tag} (@#{player2.twitter_username})"
-    else
+    elsif twitter
       player2.twitter_tag
+    else
+      player2.formatted_tag
     end
 
     "#{player1_tag} / #{player2_tag}"
