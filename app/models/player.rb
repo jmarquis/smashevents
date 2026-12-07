@@ -57,7 +57,7 @@ class Player < ApplicationRecord
     'zain' => 'ZainNaghmi'
   }
 
-  ROMANIZED_TAG_FALLBACKS = {
+  ROMANIZED_TAGS = {
     'あばだんご' => 'Abadango',
     'アカキクス' => 'Akakikusu',
     'アキオ' => 'Akio',
@@ -165,7 +165,7 @@ class Player < ApplicationRecord
     return tag if tag.blank?
     return tag if tag.match?(/\p{Latin}/)
 
-    romanized_tag = ROMANIZED_TAG_FALLBACKS[tag]
+    romanized_tag = ROMANIZED_TAGS[tag]
     romanized_tag.present? ? "#{tag}/#{romanized_tag}" : tag
   end
 
