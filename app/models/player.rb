@@ -91,7 +91,6 @@ class Player < ApplicationRecord
     'めたら' => 'Metara',
     'みどるん' => 'Midorun',
     'みこ' => 'Miko',
-    'マイルドなH.O' => 'Mild na H.O',
     'みる' => 'Miru',
     'むねきん' => 'Munekin',
     'なお' => 'Nao',
