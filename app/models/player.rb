@@ -165,6 +165,8 @@ class Player < ApplicationRecord
     return tag if tag.blank?
     return tag if tag.match?(/\p{Latin}/)
 
+    return tag
+
     romanized_tag = ROMANIZED_TAGS[tag]
     romanized_tag.present? ? "#{tag}/#{romanized_tag}" : tag
   end
